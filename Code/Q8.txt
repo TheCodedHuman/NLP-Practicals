@@ -1,0 +1,82 @@
+# Here we are fabricating Solution 8 of NLP Practicals
+
+# Imports
+from nltk import download
+from nltk.tokenize import word_tokenize                 # HMM tagger module
+from nltk.corpus import treebank                        # pre-tagged corpus
+from nltk.tag import hmm                                # HMM tagger module
+from nltk.probability import LidstoneProbDist           # Creates Probability Distribution over Gamma
+
+
+# Defined
+def setup(*packages):
+    for package in packages:
+        download(package, quiet=True)   
+
+
+def main():
+    setup('treebank', 'universal_tagset', 'punkt')   
+    myHMM = HMM_Lore(test_case)                         # one object does EVERYTHING:
+    myHMM.describe()                                    # Calls  describe() from the Curation
+    myHMM.test_and_describe()                           # Call the solution description from HMM_Lore
+    myHMM.evaluate_accuracy()                           # Call the evaluate method
+
+
+# Classed
+class Curation:
+    def __init__(self):
+        self.data = self.load_data()
+        self.point = self.set_split_point(point=9)      # we can also set this to __private
+        self.train_data = self.data[:self.point]
+        self.test_data = self.data[self.point:]
+
+    def load_data(self):
+        print("Loading training data...")
+        data =  treebank.tagged_sents(tagset='universal')
+        print("Data Loading:\tDONE\n")
+        return data
+
+    def set_split_point(self, point=8):
+        return int(len(self.data) * (point/10))         # 80%
+                  
+    def describe(self):
+        print(f"Total Sentences: {len(self.data)}")
+        print(f"Training on: {len(self.train_data)} sentences")
+        print(f"Testing on: {len(self.test_data)} sentences")
+
+
+class HMM_Lore(Curation):
+    def __init__(self, test_case_str):
+        super().__init__()
+        self.test_case_str = test_case_str
+        self.test_tokens = word_tokenize(self.test_case_str)
+        self.estimator = (lambda fdist, bins: LidstoneProbDist(fdist, 0.1, bins))
+        self.trainer = hmm.HiddenMarkovModelTrainer()
+        self.model = self.train_hmm()
+
+    def train_hmm(self):
+        print("Training Model...")
+        trained_model = self.trainer.train_supervised(self.train_data, estimator=self.estimator)
+        print("Model Training:\tDONE\n")
+        return trained_model
+    
+    def test_hmm(self):
+        return self.model.tag(self.test_tokens)
+
+    def test_and_describe(self):
+        print(f"\nSentence: {self.test_case_str}")
+        print(f"Tagged Result: {self.test_hmm()}")
+
+    def evaluate_accuracy(self):
+        print("\n--- Evaluating Tagger Accuracy ---")   
+        accuracy = self.model.accuracy(self.test_data)              # old: evaluate() -> new: accuracy()
+        print(f"Tagger Model Accuracy: {accuracy * 100:.2f}%")      
+
+
+# Literals
+test_case = "Dr. Smith, who lives in London, will book a flight while he books a hotel."
+
+
+# Main
+main()
+

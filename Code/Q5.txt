@@ -1,0 +1,59 @@
+# Here we are fabricating Solution 5 of NLP Practicals
+
+# Imports
+from nltk import find, download
+from nltk.tokenize import word_tokenize
+from nltk.stem import PorterStemmer         # 3 existant stemmers: Porter, Lancaster, Snowball | Snowball is multi-lingual stemmer, so it needs explicit language="english" argument ("Explicit better than Implicit" ~ Zen Of Python)
+
+
+# Defined
+def smart_find(*files):
+    folders = ['tokenizers']
+
+    for file in files:
+        found = False       # flag
+
+        for folder in folders:
+            try:
+                find(f'{folder}/{file}')
+                found = True
+                break
+            except LookupError:
+                continue
+
+        if not found:
+            download(f'{file}')             # use quiet=True argument if required
+
+
+def main():
+    smart_find('punkt')
+    myStemmer = Stemmer(text)
+
+    print("Word Tokens Are:")
+    print(myStemmer.get_tokens())
+
+    print("\nStemmed Tokens Are:")
+    print(myStemmer.get_stemmed_tokens())
+
+
+# Classed
+class Stemmer:
+    def __init__(self, text):
+        self.text = text
+        self.tokens = self.get_tokens()
+        self.stemmer = PorterStemmer()                                  # create its instance
+        
+    def get_tokens(self):
+        return word_tokenize(self.text)
+
+    def get_stemmed_tokens(self):
+        return [self.stemmer.stem(word) for word in self.tokens]        # use the instance's stem() function
+
+
+# Literals
+text = "The leaves were falling and the children were running faster than ever."
+
+
+# Main
+main()
+

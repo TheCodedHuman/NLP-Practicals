@@ -1,0 +1,109 @@
+# Here we are fabricating Solution 3 of NLP Practicals
+
+# Imports
+from nltk import find, download, pos_tag
+from nltk.tokenize import word_tokenize
+
+
+# Defined
+def smart_find(*files):
+    folders = ['tokenizers', 'taggers']
+
+    for file in files:
+        found = False   # flag
+
+        for folder in folders:
+            try:
+                find(f"{folder}/{file}")
+                found = True
+                break
+            except LookupError:
+                continue
+
+        if not found:
+            download(f'{file}')
+
+
+def main():
+    smart_find('punkt', 'averaged_perceptron_tagger_eng')   # use 'averaged_perceptron_tagger' if nltk.__version__ < 3.8
+    myTagger = POS_Tagger(text)
+
+    print("Word Tokens are:")
+    print(myTagger.get_tokens())
+
+    print("\nExisting POS Tags are:")
+    print(myTagger.get_pos_tags())
+
+
+# Classed
+class POS_Tagger:
+    def __init__(self, text):
+        self.text = text
+        self.tokens = self.get_tokens()
+
+    def get_tokens(self):
+        return word_tokenize(self.text)
+    
+    def get_pos_tags(self):
+        return pos_tag(self.tokens)
+
+
+# Literals
+text = "Hello Buddy! You're working on NLP. Let's test POS tagging with NLTK."
+
+
+# Main
+main()
+
+
+"""
+POS Tag Legend (Penn Treebank Tagset used by NLTK):
+
+NN     : Noun, singular (e.g., dog, car)
+NNS    : Noun, plural (e.g., dogs, cars)
+NNP    : Proper noun, singular (e.g., John, India)
+NNPS   : Proper noun, plural (e.g., Americans, Beatles)
+
+VB     : Verb, base form (e.g., run, eat)
+VBD    : Verb, past tense (e.g., ran, ate)
+VBG    : Verb, gerund/present participle (e.g., running, eating)
+VBN    : Verb, past participle (e.g., eaten, driven)
+VBP    : Verb, non-3rd person singular present (e.g., run, eat)
+VBZ    : Verb, 3rd person singular present (e.g., runs, eats)
+
+JJ     : Adjective (e.g., big, fast)
+JJR    : Adjective, comparative (e.g., bigger, faster)
+JJS    : Adjective, superlative (e.g., biggest, fastest)
+
+RB     : Adverb (e.g., quickly, silently)
+RBR    : Adverb, comparative (e.g., faster)
+RBS    : Adverb, superlative (e.g., fastest)
+
+PRP    : Personal pronoun (e.g., I, you, he)
+PRP$   : Possessive pronoun (e.g., my, your, his)
+WP     : Wh-pronoun (e.g., who, what)
+WP$    : Possessive wh-pronoun (e.g., whose)
+
+IN     : Preposition/subordinating conjunction (e.g., in, of, like)
+DT     : Determiner (e.g., the, a, an)
+CC     : Coordinating conjunction (e.g., and, but, or)
+CD     : Cardinal number (e.g., one, two, 100)
+
+EX     : Existential there (e.g., there is)
+FW     : Foreign word
+LS     : List item marker
+MD     : Modal (e.g., can, should, will)
+POS    : Possessive ending (e.g., ’s)
+RP     : Particle (e.g., up, off)
+SYM    : Symbol (e.g., $, %, +)
+TO     : to (e.g., to go, to eat)
+UH     : Interjection (e.g., oh, wow, huh)
+
+WDT    : Wh-determiner (e.g., which)
+WRB    : Wh-adverb (e.g., where, when)
+
+.      : Sentence-final punctuation (e.g., . ! ?)
+,      : Comma
+:      : Colon or ellipsis
+"""
+

@@ -1,0 +1,52 @@
+# Here we are fabricating Solution 6 of NLP Practicals
+
+# Imports
+from nltk import download
+from nltk.tokenize import sent_tokenize     # sentence_tokenizer
+from nltk.sentiment import SentimentIntensityAnalyzer
+
+
+# Defined
+
+# smart_find() -> setup()           | for big projects make it like setup_nltk() or ensure_packages()
+# NOTE: I learned that nltk.download() is "idempotent"—it automatically
+# checks if the package is already downloaded before trying to get it.
+# No need to manually 'find' it first! It also handles lazy-loading
+# resources like 'vader_lexicon' which stay zipped.
+def setup(*packages):
+    for package in packages:
+        download(package, quiet=True)
+
+
+def main():
+    setup('punkt', 'vader_lexicon')
+    myAnalyzer = SentimentEvaluator(text)
+
+    print("Sentence Tokens are:")
+    print(myAnalyzer.get_tokens())
+
+    print("\nSentiment Analysis of each sentence is as follows:")
+    print(myAnalyzer.evaluate_sentiments())
+
+
+# Classed
+class SentimentEvaluator:
+    def __init__(self, text):
+        self.text = text
+        self.tokens = self.get_tokens()
+        self.analyzer = SentimentIntensityAnalyzer()
+
+    def get_tokens(self):
+        return sent_tokenize(self.text)
+    
+    def evaluate_sentiments(self):
+        return [(sentence, self.analyzer.polarity_scores(sentence)) for sentence in self.tokens]
+  
+
+# Literals
+text = "I love this place! The food was amazing. But the service was terrible."
+
+
+# Main
+main()
+

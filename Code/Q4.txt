@@ -1,0 +1,68 @@
+# Here we are fabricating Solution 4 of NLP Practicals
+
+# Imports
+from nltk import find, download, pos_tag
+from nltk.tokenize import word_tokenize
+from nltk.stem import WordNetLemmatizer
+from nltk.corpus import wordnet
+
+
+# Defined
+def smart_find(*files):
+    folders = ['tokenizers', 'corpora']
+
+    for file in files:
+        found = False       # flag
+
+        for folder in folders:
+            try:
+                find(f'{folder}/{file}')
+                found = True
+                break
+            except LookupError:
+                continue
+
+        if not found:
+            download(f'{file}', quiet=True)                 # remove quiet argument if want message notifications
+
+
+def get_wordnet_pos(treeTag):                               # treebank-tag | to_improve_accuracy   
+    if treeTag.startswith('J'): return wordnet.ADJ          # Adjective
+    elif treeTag.startswith('V'): return wordnet.VERB       # Verb
+    elif treeTag.startswith('R'): return wordnet.ADV        # Adverb
+    else: return wordnet.NOUN                               # startswith('N') and default case: Noun 
+
+
+def main():
+    smart_find('punkt', 'wordnet')
+    myLemmatizer = Lemmatizer(text)
+
+    print("Word Tokens are:")
+    print(myLemmatizer.get_tokens())
+
+    print("\nLemmatized Tokens are:")
+    print(myLemmatizer.get_lemmatized_tokens())
+
+
+# Classed
+class Lemmatizer:
+    def __init__(self, text):
+        self.text = text
+        self.tokens = self.get_tokens()
+        self.lemmatizer = WordNetLemmatizer()               # this creates the instance viable for the Lemmatizer
+
+    def get_tokens(self):
+        return word_tokenize(self.text)
+    
+    def get_lemmatized_tokens(self):                        # gives converted tokens
+        tagged = pos_tag(self.tokens)                                           
+        return [self.lemmatizer.lemmatize(word, get_wordnet_pos(tag)) for (word, tag) in tagged]        
+    
+
+# Literals
+text = "The leaves were falling and the children were running faster than ever."
+
+
+# Main
+main()
+

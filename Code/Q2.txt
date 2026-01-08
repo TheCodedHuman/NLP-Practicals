@@ -1,0 +1,66 @@
+# Here we are fabricating Solution 2 of NLP Experiments
+
+# Imports ~ we can import all four in single line
+from nltk import download, find
+from nltk.tokenize import word_tokenize
+from nltk.corpus import stopwords
+
+
+# Defined
+def smart_find(*files):
+    folders = ['tokenizers', 'corpora', 'taggers', 'chunkers', 'grammers']
+
+    for file in files:
+        found = False       # flag
+
+        for folder in folders:
+            try:
+                find(f"{folder}/{file}")
+                found = True
+                break
+            except LookupError:
+                continue
+
+        if not found:
+            download(f'{file}')
+
+
+def main():
+    smart_find('stopwords')
+    myTokenizer = Tokenizer(text)
+
+    print("Existing StopWords are:")
+    print(myTokenizer.get_stop_words())
+    
+    print("\nWord Tokens without stop words are:")
+    print(myTokenizer.word_tokens_without_stop_words())
+
+
+# Classed
+class Tokenizer:
+    def __init__(self, text):
+        self.text = text
+        self.words = self.get_word_tokens()
+        self.stop_words = self.get_stop_words()
+
+
+    def get_word_tokens(self):
+        return word_tokenize(self.text)                                                                     # get all tokens
+
+
+    def get_stop_words(self):
+        stop_words = set(stopwords.words("english"))                                                        # gives ALL english unique stopwords
+        return [word.lower() for word in self.words if (("'" in word) or (word.lower() in stop_words))]     # check if token matches any stopword
+
+
+    def word_tokens_without_stop_words(self):
+        return [word for word in self.words if word.lower() not in self.stop_words]
+
+
+# Literals
+text = "Well, I guess you're not going to believe this, but it's actually working! Isn't that amazing? Let's see how it handles contractions, stop words, and punctuation—shall we?"
+
+
+# Main
+main()
+

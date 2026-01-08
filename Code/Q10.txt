@@ -1,0 +1,34 @@
+# Here we are fabricating Solution 10 of NLP Practicals
+
+# Imports
+from nltk import download, pos_tag
+from nltk.tokenize import word_tokenize
+
+
+# Defined
+def setup(*packages):
+    for package in packages:
+        download(package)                       # You can also use quiet=True argument
+
+
+def beutify(tags):
+    print(f"{'Word':>10}  →  {'POS'}")
+    print("-" * 24)
+
+    for word, tag in tags:                      # Display POS tags
+        print(f"{word:>10}  →  {tag}")          # :>10 is 10 character minimum string formatting in right align
+
+
+def main():
+    tokens = word_tokenize(text)
+    tags = pos_tag(tokens)
+    beutify(tags)
+
+
+# Literals
+text = "The quick brown fox jumps over the lazy dog"
+
+
+# Main
+main()
+

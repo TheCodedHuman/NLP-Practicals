@@ -1,0 +1,46 @@
+# Here we are fabricating Solution 7 of NLP Practicals
+
+# Imports
+from nltk import download
+from nltk.tokenize import word_tokenize
+from nltk.util import bigrams, trigrams
+
+
+# Defined
+def main():
+    download('punkt', quiet=True)           # single file being downloaded; no need for setup()
+    myGram = N_Grams(text)
+
+    print("Unigrams are:")
+    print(myGram.get_unigrams())
+
+    print("\nBigrams are:")
+    print(myGram.get_bigrams())
+
+    print("\nTrigrams are:")
+    print(myGram.get_trigrams())
+
+
+# Classed
+class N_Grams:
+    def __init__(self, text): 
+        self.text = text
+        self.tokens = self.get_unigrams()
+
+    def get_unigrams(self):
+        return word_tokenize(self.text)
+
+    def get_bigrams(self): 
+        return list(bigrams(self.tokens))
+    
+    def get_trigrams(self): 
+        return list(trigrams(self.tokens))
+
+
+# Literals
+text = "I love this place! The food was amazing. But the service was terrible."
+
+
+# Main
+main()
+

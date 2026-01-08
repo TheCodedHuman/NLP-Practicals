@@ -1,0 +1,45 @@
+# Here we are fabricating Solution 1 of NLP Experiments
+
+# Imports
+import nltk
+
+
+# Defined
+def check_files(*files):
+    for file in files:
+        try:
+            nltk.data.find(f"tokenizers/{file}")
+        except LookupError:  
+            nltk.download(f'{file}')                    # We can give custom messages like 'Downloading...' too
+
+
+def main():
+    check_files('punkt', 'punkt_tab')                   # C:\Users\<User>\AppData\Roaming\nltk_data\tokenizers
+    myTokenizer = Tokenizer(text)
+
+    print("Sentence Tokenization:")
+    print(myTokenizer.sentence_tokens())
+
+    print("\nWord Tokenization:")
+    print(myTokenizer.word_tokens())
+
+
+# Classed
+class Tokenizer:
+    def __init__(self, text): 
+        self.text = text
+
+    def sentence_tokens(self):
+        return nltk.tokenize.sent_tokenize(self.text)
+    
+    def word_tokens(self): 
+        return nltk.tokenize.word_tokenize(self.text)
+
+
+# Literals
+text = "Hello, Buddy! You're working on NLP. Let's tokenize this text."
+
+
+# Main
+main()
+

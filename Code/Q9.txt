@@ -1,0 +1,45 @@
+# Here we are fabricating Solution 9 of NLP Practicals
+
+# Imports
+from nltk import download, pos_tag, word_tokenize
+from nltk.chunk import RegexpParser
+
+
+# Defined
+def setup(*packages):
+    for package in packages:
+        download(package, quiet=True)
+
+def main():
+    setup('punkt', 'averaged_perceptron_tagger')
+    myChunker = Chunker(text)
+    myChunker.show_tree()
+
+
+# Classed
+class Chunker:
+    def __init__(self, text):
+        self.text = text
+        self.tokens = word_tokenize(self.text)
+        self.tagged = pos_tag(self.tokens)
+        self.chunk_parser = RegexpParser(grammar)
+
+    def show_tree(self):
+        tree = self.chunk_parser.parse(self.tagged)
+        tree.draw()             # use tree.pretty_print() for text output
+    
+
+# Literals ~ You can keep them in local scope if you like
+text = "The quick brown fox jumps over the lazy dog"
+grammar = r"""
+            NP: {<DT>?<JJ>*<NN>}
+            VP: {<VB.*><NP|PP>*}
+            PP: {<IN><NP>}
+            ADJP: {<JJ><CC>?<JJ>*}
+            """
+
+
+
+# Main
+main()
+
